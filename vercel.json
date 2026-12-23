@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "skill-bridge-shin7806s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://the-skillbridge.vercel.app/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -9,6 +20,17 @@
         }
       ],
       "destination": "https://the-skillbridge.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "skillbridge-shin7806s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://the-skillbridge.vercel.app/",
       "permanent": true
     },
     {
