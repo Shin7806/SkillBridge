@@ -7,6 +7,14 @@ import { AuthProvider } from "./lib/auth";
 import App from "./App";
 import "./styles.css";
 
+// Supabase falls back to the Site URL (the landing page) when a return address isn't on its allow-list.
+// Send those sign-ins through the callback route so people reach the app, not the landing page.
+if (window.location.pathname === "/") {
+  const { search, hash } = window.location;
+  const isAuthReturn = new URLSearchParams(search).has("code") || /[?&#]error_description=/.test(search + hash);
+  if (isAuthReturn) window.history.replaceState(null, "", `/auth/callback${search}${hash}`);
+}
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: true } },
 });
