@@ -1,4 +1,28 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "skill-bridge-shin7806s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://the-skillbridge.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "skillbridge-shin7806s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://the-skillbridge.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

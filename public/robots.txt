@@ -9,4 +9,4 @@ Disallow: /settings
 Disallow: /notifications
 Disallow: /welcome
 
-Sitemap: https://skill-bridge-shin7806s-projects.vercel.app/sitemap.xml
+Sitemap: https://the-skillbridge.vercel.app/sitemap.xml

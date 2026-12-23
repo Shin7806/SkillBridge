@@ -5,7 +5,7 @@
   "description": "A free peer-to-peer skill exchange: teach what you know, learn what you don't.",
   "license": "MIT",
   "type": "module",
-  "homepage": "https://skill-bridge-shin7806s-projects.vercel.app",
+  "homepage": "https://the-skillbridge.vercel.app",
   "repository": {
     "type": "git",
     "url": "https://github.com/Shin7806/SkillBridge.git"

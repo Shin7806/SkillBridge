@@ -8,7 +8,7 @@
 
 A free peer-to-peer skill exchange. SkillBridge finds people who teach the skill you want and want a skill you have. You swap lessons. Nobody pays.
 
-[Live site](https://skill-bridge-shin7806s-projects.vercel.app) · [Docs](docs/README.md) · [Report a bug](https://github.com/Shin7806/SkillBridge/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/Shin7806/SkillBridge/issues/new?template=feature_request.yml)
+[Live site](https://the-skillbridge.vercel.app) · [Docs](docs/README.md) · [Report a bug](https://github.com/Shin7806/SkillBridge/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/Shin7806/SkillBridge/issues/new?template=feature_request.yml)
 
 [![CI](https://github.com/Shin7806/SkillBridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Shin7806/SkillBridge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f5b301.svg)](LICENSE)
