@@ -70,7 +70,7 @@ function NotificationBell() {
         <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
           <h2 className="text-sm">Notifications</h2>
           {unread > 0 && (
-            <button type="button" onClick={() => markAll.mutate(undefined)} className="text-[13px] text-primary hover:underline">
+            <button type="button" onClick={() => markAll.mutate(undefined)} className="text-[0.8125rem] text-primary hover:underline">
               Mark all read
             </button>
           )}
@@ -78,7 +78,7 @@ function NotificationBell() {
         <div className="scrollbar-thin max-h-[min(24rem,60dvh)] overflow-y-auto">
           <NotificationList limit={8} compact onNavigate={() => setOpen(false)} />
         </div>
-        <Link to="/notifications" onClick={() => setOpen(false)} className="block border-t border-border px-4 py-2.5 text-center text-[13px] text-muted-foreground transition-colors hover:text-foreground">
+        <Link to="/notifications" onClick={() => setOpen(false)} className="block border-t border-border px-4 py-2.5 text-center text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground">
           See all
         </Link>
       </PopoverContent>
@@ -144,7 +144,7 @@ function SessionGroup({ title, items, meId }: { title: string; items: Session[];
   if (!items.length) return null;
   return (
     <section>
-      <h3 className="mb-2 text-[12px] font-medium tracking-normal text-muted-foreground">
+      <h3 className="mb-2 text-[0.75rem] font-medium tracking-normal text-muted-foreground">
         {title} <span className="tabular-nums text-muted-foreground/60">{items.length}</span>
       </h3>
       <ul className="space-y-2">
@@ -175,7 +175,7 @@ function SessionsPanel({ open, onClose, meId }: { open: boolean; onClose: () => 
       aria-hidden={!open}
       inert={!open}
       className={cn(
-        "fixed bottom-0 right-0 top-14 z-40 flex w-full flex-col border-l border-border bg-background transition-[transform,box-shadow,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[380px]",
+        "fixed bottom-0 right-0 top-14 z-40 flex w-full flex-col border-l border-border bg-background transition-[transform,box-shadow,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[23.75rem]",
         open ? "translate-x-0 shadow-[-24px_0_48px_-24px_rgb(0_0_0/0.6)]" : "invisible translate-x-full",
       )}
     >
@@ -183,7 +183,7 @@ function SessionsPanel({ open, onClose, meId }: { open: boolean; onClose: () => 
         <div>
           <h2 className="text-sm">Sessions</h2>
         </div>
-        <span className="mr-auto pl-2 text-[11px] text-muted-foreground">{myTimezone().replace(/_/g, " ")}</span>
+        <span className="mr-auto pl-2 text-[0.6875rem] text-muted-foreground">{myTimezone().replace(/_/g, " ")}</span>
         <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close sessions">
           <X />
         </Button>
@@ -260,7 +260,7 @@ export default function AppShell() {
       <div
         className={cn(
           "isolate min-h-dvh transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          collapsed ? "md:pl-[60px]" : "md:pl-56",
+          collapsed ? "md:pl-[3.75rem]" : "md:pl-56",
         )}
       >
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
@@ -271,7 +271,7 @@ export default function AppShell() {
         <aside
           className={cn(
             "fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-border bg-card/40 transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:flex",
-            collapsed ? "w-[60px]" : "w-56",
+            collapsed ? "w-[3.75rem]" : "w-56",
           )}
         >
           <div className={cn("flex h-14 items-center border-b border-border", collapsed ? "justify-center" : "px-4")}>
@@ -288,7 +288,7 @@ export default function AppShell() {
                 aria-label={collapsed ? label : undefined}
                 className={({ isActive }) =>
                   cn(
-                    "group relative flex h-9 items-center rounded-lg text-[13px] font-medium transition-colors duration-150",
+                    "group relative flex h-9 items-center rounded-lg text-[0.8125rem] font-medium transition-colors duration-150",
                     collapsed ? "justify-center" : "gap-2.5 px-2.5",
                     isActive ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground",
                   )
@@ -297,7 +297,7 @@ export default function AppShell() {
                 {({ isActive }) => (
                   <>
                     {isActive && <span className="absolute -left-2 top-2 h-5 w-[3px] rounded-r-full bg-primary animate-in fade-in-0 duration-200" aria-hidden />}
-                    <Icon className={cn("size-[17px] shrink-0 transition-transform duration-200 group-hover:scale-105", isActive && "text-primary")} aria-hidden />
+                    <Icon className={cn("size-[1.0625rem] shrink-0 transition-transform duration-200 group-hover:scale-105", isActive && "text-primary")} aria-hidden />
                     {!collapsed && <span className="flex-1 truncate">{label}</span>}
                     {collapsed ? badge ? <span className="absolute right-2.5 top-2 size-1.5 rounded-full bg-primary" aria-hidden /> : null : <CountDot count={badge} />}
                   </>
@@ -312,13 +312,13 @@ export default function AppShell() {
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               aria-expanded={!collapsed}
               title={`${collapsed ? "Expand" : "Collapse"} sidebar  [`}
-              className={cn("flex h-9 items-center gap-2.5 rounded-lg text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.04] hover:text-foreground", collapsed ? "w-9 justify-center" : "w-full px-2.5")}
+              className={cn("flex h-9 items-center gap-2.5 rounded-lg text-[0.8125rem] text-muted-foreground transition-colors hover:bg-foreground/[0.04] hover:text-foreground", collapsed ? "w-9 justify-center" : "w-full px-2.5")}
             >
-              {collapsed ? <PanelLeftOpen className="size-[17px]" /> : <PanelLeftClose className="size-[17px]" />}
+              {collapsed ? <PanelLeftOpen className="size-[1.0625rem]" /> : <PanelLeftClose className="size-[1.0625rem]" />}
               {!collapsed && (
                 <>
                   <span className="flex-1 text-left">Collapse</span>
-                  <kbd className="rounded border border-border px-1 font-sans text-[10px] text-muted-foreground/70">[</kbd>
+                  <kbd className="rounded border border-border px-1 font-sans text-[0.625rem] text-muted-foreground/70">[</kbd>
                 </>
               )}
             </button>
@@ -338,7 +338,7 @@ export default function AppShell() {
           </div>
         </header>
 
-        <main id="main" className={cn("transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]", pushContent && "xl:pr-[380px]")}>
+        <main id="main" className={cn("transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]", pushContent && "xl:pr-[23.75rem]")}>
           <Outlet />
         </main>
 
@@ -351,10 +351,10 @@ export default function AppShell() {
               .filter((i) => i.mobile)
               .map(({ to, label, icon: Icon, badge }) => (
                 <li key={to}>
-                  <NavLink to={to} className={({ isActive }) => cn("relative flex h-14 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors active:scale-95", isActive ? "text-primary" : "text-muted-foreground")}>
+                  <NavLink to={to} className={({ isActive }) => cn("relative flex h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium transition-colors active:scale-95", isActive ? "text-primary" : "text-muted-foreground")}>
                     <span className="relative">
                       <Icon className="size-5" aria-hidden />
-                      <CountDot count={badge} className="absolute -right-3 -top-1.5 h-4 min-w-4 text-[9px]" />
+                      <CountDot count={badge} className="absolute -right-3 -top-1.5 h-4 min-w-4 text-[0.5625rem]" />
                     </span>
                     {label}
                   </NavLink>

@@ -39,7 +39,7 @@ function PickPartner({ open, onOpenChange, swaps, onPick }: { open: boolean; onO
                 <Avatar name={s.other.full_name} src={s.other.avatar_url} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{displayName(s.other.full_name)}</span>
-                  <span className="block truncate text-[12px] text-muted-foreground">
+                  <span className="block truncate text-[0.75rem] text-muted-foreground">
                     You teach {s.i_teach.name} · learn {s.i_learn.name}
                   </span>
                 </span>
@@ -116,7 +116,7 @@ export default function Sessions() {
           <Card className="grid grid-cols-2 divide-border sm:grid-cols-4 sm:divide-x">
             {stats.map((s) => (
               <div key={s.label} className="px-4 py-3">
-                <p className="text-[12px] text-muted-foreground">{s.label}</p>
+                <p className="text-[0.75rem] text-muted-foreground">{s.label}</p>
                 <p className="mt-0.5 text-xl font-semibold tabular-nums">{s.value}</p>
               </div>
             ))}
@@ -124,11 +124,11 @@ export default function Sessions() {
 
           {people.length > 1 && (
             <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter by person">
-              <button type="button" onClick={() => setPerson(null)} aria-pressed={!person} className={cn("h-8 shrink-0 rounded-full border px-3 text-[13px] transition-colors", !person ? "border-foreground/20 bg-foreground/[0.08] text-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
+              <button type="button" onClick={() => setPerson(null)} aria-pressed={!person} className={cn("h-8 shrink-0 rounded-full border px-3 text-[0.8125rem] transition-colors", !person ? "border-foreground/20 bg-foreground/[0.08] text-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
                 Everyone
               </button>
               {people.map((p) => (
-                <button key={p.id} type="button" onClick={() => setPerson(person === p.id ? null : p.id)} aria-pressed={person === p.id} className={cn("flex h-8 shrink-0 items-center gap-1.5 rounded-full border pl-1 pr-3 text-[13px] transition-colors", person === p.id ? "border-foreground/20 bg-foreground/[0.08] text-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
+                <button key={p.id} type="button" onClick={() => setPerson(person === p.id ? null : p.id)} aria-pressed={person === p.id} className={cn("flex h-8 shrink-0 items-center gap-1.5 rounded-full border pl-1 pr-3 text-[0.8125rem] transition-colors", person === p.id ? "border-foreground/20 bg-foreground/[0.08] text-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
                   <Avatar name={p.name} src={p.avatar} size="xs" />
                   {firstName(p.name)}
                   <span className="tabular-nums text-muted-foreground/70">{p.count}</span>

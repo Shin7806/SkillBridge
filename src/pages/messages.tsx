@@ -35,9 +35,9 @@ function ConversationRow({ swap, meId }: { swap: Swap; meId: string }) {
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline justify-between gap-2">
             <span className={cn("truncate text-sm", unread ? "font-semibold" : "font-medium")}>{displayName(swap.other.full_name)}</span>
-            {last && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{stamp(last.created_at)}</span>}
+            {last && <span className="shrink-0 text-[0.6875rem] tabular-nums text-muted-foreground">{stamp(last.created_at)}</span>}
           </span>
-          <span className={cn("mt-0.5 block truncate text-[13px]", unread ? "text-foreground" : "text-muted-foreground")}>{preview(swap, meId)}</span>
+          <span className={cn("mt-0.5 block truncate text-[0.8125rem]", unread ? "text-foreground" : "text-muted-foreground")}>{preview(swap, meId)}</span>
         </span>
         {unread && <CountDot count={swap.unread_count} />}
       </NavLink>
@@ -77,7 +77,7 @@ function Conversation({ swap, meId }: { swap: Swap; meId: string }) {
           <Avatar name={swap.other.full_name} src={swap.other.avatar_url} size="sm" />
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium">{displayName(swap.other.full_name)}</span>
-            <span className="block truncate text-[11px] text-muted-foreground">
+            <span className="block truncate text-[0.6875rem] text-muted-foreground">
               {swap.status === "ended" ? "Swap ended" : swap.next_session_at ? `Next session ${formatDay(swap.next_session_at)}, ${formatTime(swap.next_session_at)}` : "Active swap"}
             </span>
           </span>
@@ -93,7 +93,7 @@ function Conversation({ swap, meId }: { swap: Swap; meId: string }) {
           title="Sessions"
         >
           <CalendarDays />
-          {swap.sessions_to_answer > 0 && <CountDot count={swap.sessions_to_answer} className="absolute -right-0.5 -top-0.5 h-4 min-w-4 text-[9px]" />}
+          {swap.sessions_to_answer > 0 && <CountDot count={swap.sessions_to_answer} className="absolute -right-0.5 -top-0.5 h-4 min-w-4 text-[0.5625rem]" />}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -128,17 +128,17 @@ function Conversation({ swap, meId }: { swap: Swap; meId: string }) {
           aria-hidden={!showSessions}
           inert={!showSessions}
           className={cn(
-            "absolute inset-y-0 right-0 z-10 flex w-full flex-col border-l border-border bg-background transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[360px] lg:static lg:transition-[width,transform]",
+            "absolute inset-y-0 right-0 z-10 flex w-full flex-col border-l border-border bg-background transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[22.5rem] lg:static lg:transition-[width,transform]",
             showSessions ? "translate-x-0" : "translate-x-full lg:w-0 lg:overflow-hidden lg:border-l-0",
           )}
         >
           <div className="flex h-11 shrink-0 items-center justify-between border-b border-border pl-4 pr-2">
-            <p className="text-[13px] font-medium">Sessions with {name}</p>
+            <p className="text-[0.8125rem] font-medium">Sessions with {name}</p>
             <Button variant="ghost" size="icon-sm" onClick={() => setShowSessions(false)} aria-label="Close sessions">
               <X />
             </Button>
           </div>
-          <div className="scrollbar-thin flex-1 overflow-y-auto p-4 lg:w-[360px]">{showSessions && <SwapSessions swap={swap} meId={meId} compact />}</div>
+          <div className="scrollbar-thin flex-1 overflow-y-auto p-4 lg:w-[22.5rem]">{showSessions && <SwapSessions swap={swap} meId={meId} compact />}</div>
         </aside>
       </div>
 
@@ -203,7 +203,7 @@ export default function Messages() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search conversations"
               aria-label="Search conversations"
-              className="h-9 w-full rounded-lg border border-input bg-background pl-8 pr-3 text-[16px] placeholder:text-muted-foreground/60 transition-[border-color] focus:border-primary/60 focus:outline-none sm:text-[13px]"
+              className="h-9 w-full rounded-lg border border-input bg-background pl-8 pr-3 text-[1rem] placeholder:text-muted-foreground/60 transition-[border-color] focus:border-primary/60 focus:outline-none sm:text-[0.8125rem]"
             />
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function Messages() {
               </EmptyState>
             </div>
           ) : shown.length === 0 ? (
-            <p className="px-3 py-8 text-center text-[13px] text-muted-foreground">No one matches “{query}”.</p>
+            <p className="px-3 py-8 text-center text-[0.8125rem] text-muted-foreground">No one matches “{query}”.</p>
           ) : (
             <ul className="space-y-0.5">
               {shown.map((s) => (
@@ -243,10 +243,10 @@ export default function Messages() {
           <div className="grid flex-1 place-items-center p-6 text-center">
             <div>
               <span className="mx-auto mb-3 grid size-10 place-items-center rounded-lg bg-raised text-muted-foreground ring-1 ring-border">
-                <MessagesSquare className="size-[18px]" aria-hidden />
+                <MessagesSquare className="size-[1.125rem]" aria-hidden />
               </span>
               <p className="text-sm font-medium">Pick a conversation</p>
-              <p className="mt-1 text-[13px] text-muted-foreground">Every accepted swap gets its own private chat.</p>
+              <p className="mt-1 text-[0.8125rem] text-muted-foreground">Every accepted swap gets its own private chat.</p>
             </div>
           </div>
         )}

@@ -51,7 +51,7 @@ function Attachment({ message, mine }: { message: Message; mine: boolean }) {
             className="fixed inset-0 z-[70] flex flex-col focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[80vh] sm:w-auto sm:max-w-[min(56rem,90vw)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:overflow-hidden sm:rounded-xl sm:border sm:border-border sm:bg-card sm:shadow-2xl"
           >
             <div className="pt-safe flex shrink-0 items-center gap-2 px-3 py-2 text-white sm:border-b sm:border-border sm:text-foreground">
-              <DialogPrimitive.Title className="min-w-0 flex-1 truncate text-[13px] font-medium">{name}</DialogPrimitive.Title>
+              <DialogPrimitive.Title className="min-w-0 flex-1 truncate text-[0.8125rem] font-medium">{name}</DialogPrimitive.Title>
               <Button variant="ghost" size="icon" onClick={download} aria-label="Download image" className="text-inherit">
                 <Download />
               </Button>
@@ -84,8 +84,8 @@ function Attachment({ message, mine }: { message: Message; mine: boolean }) {
         <FileText className="size-4" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-medium">{message.attachment_name}</span>
-        <span className={cn("block text-[11px]", mine ? "text-primary-foreground/70" : "text-muted-foreground")}>{sizeLabel(message.attachment_size ?? 0)}</span>
+        <span className="block truncate text-[0.8125rem] font-medium">{message.attachment_name}</span>
+        <span className={cn("block text-[0.6875rem]", mine ? "text-primary-foreground/70" : "text-muted-foreground")}>{sizeLabel(message.attachment_size ?? 0)}</span>
       </span>
       <Download className="size-4 shrink-0 opacity-60 transition-opacity group-hover:opacity-100" aria-label="Download" />
     </button>
@@ -226,7 +226,7 @@ export function Chat({ swap, meId }: { swap: Swap; meId: string }) {
             )}
             {groups.map((group) => (
               <div key={group.day}>
-                <p className="my-4 flex items-center gap-3 text-[11px] font-medium text-muted-foreground/80 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">{group.day}</p>
+                <p className="my-4 flex items-center gap-3 text-[0.6875rem] font-medium text-muted-foreground/80 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">{group.day}</p>
                 <ul className="space-y-0.5">
                   {group.items.map((m, i) => {
                     const mine = m.sender_id === meId;
@@ -242,7 +242,7 @@ export function Chat({ swap, meId }: { swap: Swap; meId: string }) {
                             {m.body && (
                               <p
                                 className={cn(
-                                  "whitespace-pre-wrap break-words px-3 py-1.5 text-[14px] leading-relaxed",
+                                  "whitespace-pre-wrap break-words px-3 py-1.5 text-[0.875rem] leading-relaxed",
                                   mine ? "bg-primary text-primary-foreground" : "bg-raised",
                                   mine ? cn("rounded-2xl", !firstOfRun && "rounded-tr-md", !lastOfRun && "rounded-br-md") : cn("rounded-2xl", !firstOfRun && "rounded-tl-md", !lastOfRun && "rounded-bl-md"),
                                 )}
@@ -252,7 +252,7 @@ export function Chat({ swap, meId }: { swap: Swap; meId: string }) {
                               </p>
                             )}
                           </div>
-                          <time dateTime={m.created_at} className={cn("shrink-0 pb-1 text-[10px] tabular-nums text-muted-foreground transition-opacity", lastOfRun ? "opacity-100" : "opacity-0 group-hover/msg:opacity-100")}>
+                          <time dateTime={m.created_at} className={cn("shrink-0 pb-1 text-[0.625rem] tabular-nums text-muted-foreground transition-opacity", lastOfRun ? "opacity-100" : "opacity-0 group-hover/msg:opacity-100")}>
                             {formatTime(m.created_at)}
                           </time>
                         </div>
@@ -279,8 +279,8 @@ export function Chat({ swap, meId }: { swap: Swap; meId: string }) {
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-medium">{file.name}</span>
-                  <span className="block text-[11px] text-muted-foreground">{sizeLabel(file.size)}</span>
+                  <span className="block truncate text-[0.8125rem] font-medium">{file.name}</span>
+                  <span className="block text-[0.6875rem] text-muted-foreground">{sizeLabel(file.size)}</span>
                 </span>
                 <Button variant="ghost" size="icon-sm" aria-label="Remove attachment" onClick={() => setFile(null)} disabled={send.isPending}>
                   <X />
@@ -301,7 +301,7 @@ export function Chat({ swap, meId }: { swap: Swap; meId: string }) {
                   <DropdownMenuItem onSelect={() => filePicker.current?.click()}>
                     <Paperclip /> File
                   </DropdownMenuItem>
-                  <p className="px-2 pb-1 pt-1.5 text-[11px] text-muted-foreground">Up to 4 MB each</p>
+                  <p className="px-2 pb-1 pt-1.5 text-[0.6875rem] text-muted-foreground">Up to 4 MB each</p>
                 </DropdownMenuContent>
               </DropdownMenu>
               <input ref={imagePicker} type="file" accept={api.IMAGE_TYPES.join(",")} className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => pick(e.target.files?.[0])} />
@@ -325,7 +325,7 @@ export function Chat({ swap, meId }: { swap: Swap; meId: string }) {
                 rows={1}
                 maxLength={2000}
                 placeholder={file ? "Add a message (optional)" : `Message ${name}`}
-                className="max-h-32 min-h-9 flex-1 resize-none bg-transparent px-1.5 py-1.5 text-[16px] leading-snug text-foreground placeholder:text-muted-foreground/60 focus:outline-none sm:text-sm [field-sizing:content]"
+                className="max-h-32 min-h-9 flex-1 resize-none bg-transparent px-1.5 py-1.5 text-[1rem] leading-snug text-foreground placeholder:text-muted-foreground/60 focus:outline-none sm:text-sm [field-sizing:content]"
               />
               <Button type="submit" size="icon-sm" aria-label="Send message" loading={send.isPending} disabled={!draft.trim() && !file} className="mb-0.5">
                 {!send.isPending && <SendHorizontal />}
@@ -334,7 +334,7 @@ export function Chat({ swap, meId }: { swap: Swap; meId: string }) {
           </div>
         </form>
       ) : (
-        <p className="flex items-center justify-center gap-2 border-t border-border px-4 py-4 text-[13px] text-muted-foreground">
+        <p className="flex items-center justify-center gap-2 border-t border-border px-4 py-4 text-[0.8125rem] text-muted-foreground">
           <Lock className="size-3.5" aria-hidden /> This swap has ended. The conversation is read-only.
         </p>
       )}

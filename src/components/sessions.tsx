@@ -233,7 +233,7 @@ export function SessionCard({ session, swap, meId, showSwapLink, compact }: { se
       <div className="flex items-start gap-3">
         <span className={cn("mt-1 size-2 shrink-0 rounded-full", iTeach ? "bg-primary" : "bg-learn")} aria-hidden />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] text-muted-foreground">
+          <p className="truncate text-[0.8125rem] text-muted-foreground">
             <span className={cn("font-medium", iTeach ? "text-primary" : "text-learn")}>{iTeach ? "You teach" : "You learn"}</span> {skill} <span className="text-muted-foreground/60">·</span> {iTeach ? "to" : "from"} {otherName}
           </p>
           <p className="mt-0.5 text-sm font-medium tabular-nums">
@@ -277,7 +277,7 @@ export function SessionCard({ session, swap, meId, showSwapLink, compact }: { se
         )}
       </div>
 
-      {session.notes && !compact && <p className="mt-2 pl-5 text-[13px] text-muted-foreground">{session.notes}</p>}
+      {session.notes && !compact && <p className="mt-2 pl-5 text-[0.8125rem] text-muted-foreground">{session.notes}</p>}
 
       {(toAnswer || (session.status === "confirmed" && (started || session.meeting_url)) || (session.status === "completed" && !iTeach) || showSwapLink) && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5 pl-5">
@@ -317,7 +317,7 @@ export function SessionCard({ session, swap, meId, showSwapLink, compact }: { se
               </Button>
             ))}
           {showSwapLink && (
-            <Link to={`/swaps/${session.swap_id}`} className="ml-auto text-[12px] text-muted-foreground transition-colors hover:text-foreground">
+            <Link to={`/swaps/${session.swap_id}`} className="ml-auto text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground">
               View swap →
             </Link>
           )}

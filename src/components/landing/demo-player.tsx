@@ -146,7 +146,7 @@ export function DemoPlayer({ label, description, steps, path = "skillbridge", ch
         {/* Scaled canvas */}
         <div ref={frame} className="relative w-full overflow-hidden bg-background" style={{ height: CANVAS_H * scale }} aria-hidden>
           {near && (
-            <div className="absolute left-0 top-0 origin-top-left" style={{ width: CANVAS_W, height: CANVAS_H, transform: `scale(${scale})` }}>
+            <div className="demo-canvas absolute left-0 top-0 origin-top-left" style={{ width: CANVAS_W, height: CANVAS_H, transform: `scale(${scale})` }}>
               <DemoContext.Provider value={{ playing, step }}>
                 <div key={cycle} className="relative size-full">
                   {children(step)}

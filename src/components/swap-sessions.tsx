@@ -30,7 +30,7 @@ export function SwapSessions({ swap, meId, compact }: { swap: Swap; meId: string
       ) : sessions.isError ? (
         <LoadError error={sessions.error} retry={sessions.refetch} />
       ) : sessions.data.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-[13px] text-muted-foreground">
+        <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-[0.8125rem] text-muted-foreground">
           {active ? "No sessions yet. Suggest a time and the other person confirms." : "No sessions were planned in this swap."}
         </p>
       ) : (
@@ -44,7 +44,7 @@ export function SwapSessions({ swap, meId, compact }: { swap: Swap; meId: string
           )}
           {g!.past.length > 0 && (
             <div>
-              <p className="mb-2 text-[12px] text-muted-foreground">History</p>
+              <p className="mb-2 text-[0.75rem] text-muted-foreground">History</p>
               <ul className="space-y-2">
                 {g!.past.map((s) => (
                   <SessionCard key={s.id} session={s} swap={swap} meId={meId} compact={compact} />

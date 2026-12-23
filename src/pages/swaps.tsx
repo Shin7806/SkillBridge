@@ -28,7 +28,7 @@ function Proposal({ swap }: { swap: Swap }) {
           <Avatar name={swap.other.full_name} src={swap.other.avatar_url} size="sm" />
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium">{displayName(swap.other.full_name)}</span>
-            <span className="block truncate text-[12px] text-muted-foreground">{swap.i_proposed ? `Sent ${timeAgo(swap.created_at)} · waiting for ${name}` : `Proposed ${timeAgo(swap.created_at)}`}</span>
+            <span className="block truncate text-[0.75rem] text-muted-foreground">{swap.i_proposed ? `Sent ${timeAgo(swap.created_at)} · waiting for ${name}` : `Proposed ${timeAgo(swap.created_at)}`}</span>
           </span>
         </Link>
         <div className="flex gap-1.5">
@@ -50,7 +50,7 @@ function Proposal({ swap }: { swap: Swap }) {
       </div>
       <SwapStrip teach={swap.i_teach.name} learn={swap.i_learn.name} teachLabel="You teach" learnLabel="You learn" className="mt-3" />
       {(swap.message || swap.cadence) && (
-        <div className="mt-3 space-y-1 border-l-2 border-border pl-3 text-[13px] text-muted-foreground">
+        <div className="mt-3 space-y-1 border-l-2 border-border pl-3 text-[0.8125rem] text-muted-foreground">
           {swap.message && <p className="whitespace-pre-line text-foreground/85">{swap.message}</p>}
           {swap.cadence && <p>Rhythm: {swap.cadence}</p>}
         </div>
@@ -77,13 +77,13 @@ function ActiveSwap({ swap }: { swap: Swap }) {
         <Avatar name={swap.other.full_name} src={swap.other.avatar_url} size="sm" />
         <span className="min-w-0">
           <span className="block truncate text-sm font-medium">{displayName(swap.other.full_name)}</span>
-          <span className="block truncate text-[12px] text-muted-foreground">
+          <span className="block truncate text-[0.75rem] text-muted-foreground">
             Taught {swap.sessions_given} · Learned {swap.sessions_received}
           </span>
         </span>
       </div>
       <SwapStrip teach={swap.i_teach.name} learn={swap.i_learn.name} className="min-w-0 flex-1" />
-      <div className="flex items-center gap-2 text-[12px] text-muted-foreground sm:w-56 sm:justify-end">
+      <div className="flex items-center gap-2 text-[0.75rem] text-muted-foreground sm:w-56 sm:justify-end">
         {swap.sessions_to_answer > 0 ? (
           <Badge tone="teach">{swap.sessions_to_answer} to confirm</Badge>
         ) : (
@@ -145,7 +145,7 @@ export default function Swaps() {
                 ))}
               </ul>
             ) : (
-              <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-[13px] text-muted-foreground">No active swaps. Accepted proposals appear here.</p>
+              <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-[0.8125rem] text-muted-foreground">No active swaps. Accepted proposals appear here.</p>
             )}
           </Section>
 
@@ -161,7 +161,7 @@ export default function Swaps() {
 
           {past.length > 0 && (
             <section>
-              <button type="button" aria-expanded={showPast} onClick={() => setShowPast((v) => !v)} className="flex h-8 items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+              <button type="button" aria-expanded={showPast} onClick={() => setShowPast((v) => !v)} className="flex h-8 items-center gap-1.5 text-[0.8125rem] font-medium text-muted-foreground transition-colors hover:text-foreground">
                 <ChevronRight className={cn("size-3.5 transition-transform duration-200", showPast && "rotate-90")} aria-hidden />
                 Past <span className="tabular-nums text-muted-foreground/60">{past.length}</span>
               </button>
@@ -171,7 +171,7 @@ export default function Swaps() {
                     const row = (
                       <>
                         <Avatar name={s.other.full_name} src={s.other.avatar_url} size="xs" />
-                        <span className="min-w-0 flex-1 truncate text-[13px]">
+                        <span className="min-w-0 flex-1 truncate text-[0.8125rem]">
                           <span className="font-medium">{displayName(s.other.full_name)}</span>
                           <span className="text-muted-foreground">
                             {" "}

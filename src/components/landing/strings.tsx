@@ -74,7 +74,7 @@ function Track({ hidden }: { hidden?: boolean }) {
   return (
     <ul className="flex shrink-0 items-center gap-8 pr-8 sm:gap-10 sm:pr-10" aria-hidden={hidden || undefined}>
       {SKILLS.map(([s, tone]) => (
-        <li key={s} className="flex items-center gap-2 whitespace-nowrap text-[14px] text-muted-foreground transition-colors duration-200 hover:text-foreground">
+        <li key={s} className="flex items-center gap-2 whitespace-nowrap text-[0.875rem] text-muted-foreground transition-colors duration-200 hover:text-foreground">
           <span className={cn("size-1.5 rounded-full", tone === "teach" ? "bg-primary" : "bg-learn")} aria-hidden />
           {s}
         </li>

@@ -24,7 +24,7 @@ function Stat({ value, label, to, onClick, tone }: { value: number | undefined; 
   const body = (
     <>
       <span className={cn("text-xl font-semibold tabular-nums", tone === "teach" && "text-primary", tone === "learn" && "text-learn")}>{value ?? "–"}</span>
-      <span className="text-[12px] text-muted-foreground">{label}</span>
+      <span className="text-[0.75rem] text-muted-foreground">{label}</span>
     </>
   );
   const cls = "flex flex-col gap-0.5 rounded-lg border border-border bg-card px-3.5 py-3 text-left transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-foreground/15";
@@ -62,8 +62,8 @@ function DailyQuote() {
   const [text, author] = QUOTES[day % QUOTES.length];
   return (
     <figure className="max-w-sm border-l-2 border-primary/50 pl-3 sm:text-right sm:border-l-0 sm:border-r-2 sm:pl-0 sm:pr-3">
-      <blockquote className="text-[13px] italic leading-relaxed text-foreground/80">“{text}”</blockquote>
-      <figcaption className="mt-1 text-[11px] text-muted-foreground">— {author}</figcaption>
+      <blockquote className="text-[0.8125rem] italic leading-relaxed text-foreground/80">“{text}”</blockquote>
+      <figcaption className="mt-1 text-[0.6875rem] text-muted-foreground">— {author}</figcaption>
     </figure>
   );
 }
@@ -129,7 +129,7 @@ export default function Home() {
                       <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden />
                     </>
                   );
-                  const cls = "group flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left text-[13px] transition-colors hover:bg-primary/[0.05]";
+                  const cls = "group flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left text-[0.8125rem] transition-colors hover:bg-primary/[0.05]";
                   return (
                     <li key={key}>
                       {to ? (
@@ -165,7 +165,7 @@ export default function Home() {
                   <span className="block truncate text-sm font-medium">
                     {next.teacher_id === user.id ? `You teach ${next.skill?.name} to ${firstName(nextOther?.full_name)}` : `${firstName(nextOther?.full_name)} teaches you ${next.skill?.name}`}
                   </span>
-                  <span className="block text-[13px] text-muted-foreground">
+                  <span className="block text-[0.8125rem] text-muted-foreground">
                     {formatDateTime(next.starts_at)} · {next.duration_minutes} min
                   </span>
                 </span>
@@ -179,7 +179,7 @@ export default function Home() {
               title="Your swaps"
               count={active.length}
               action={
-                <Link to="/swaps" className="text-[13px] text-muted-foreground transition-colors hover:text-foreground">
+                <Link to="/swaps" className="text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground">
                   See all
                 </Link>
               }
@@ -201,11 +201,11 @@ export default function Home() {
           ) : (swaps.data ?? []).some((s) => s.status === "proposed") ? null : (
             <Card className="flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                {twoWay.length ? <Sparkles className="size-[18px]" aria-hidden /> : <Compass className="size-[18px]" aria-hidden />}
+                {twoWay.length ? <Sparkles className="size-[1.125rem]" aria-hidden /> : <Compass className="size-[1.125rem]" aria-hidden />}
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-[15px]">{twoWay.length ? `You have ${twoWay.length} two-way ${twoWay.length === 1 ? "match" : "matches"}` : "Start your first swap"}</h2>
-                <p className="mt-0.5 text-[13px] text-muted-foreground">
+                <h2 className="text-[0.9375rem]">{twoWay.length ? `You have ${twoWay.length} two-way ${twoWay.length === 1 ? "match" : "matches"}` : "Start your first swap"}</h2>
+                <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">
                   {twoWay.length ? "Someone teaches what you want and wants what you teach." : "Browse people by skill, or post an Ask saying what you'd like to learn."}
                 </p>
               </div>

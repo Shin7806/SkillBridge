@@ -28,15 +28,15 @@ function Progress({ swap }: { swap: Swap }) {
       <div className="flex items-end justify-between gap-4">
         <dl className="flex gap-6">
           <div>
-            <dt className="text-[12px] text-muted-foreground">You taught</dt>
+            <dt className="text-[0.75rem] text-muted-foreground">You taught</dt>
             <dd className="text-2xl font-semibold tabular-nums text-primary">{swap.sessions_given}</dd>
           </div>
           <div>
-            <dt className="text-[12px] text-muted-foreground">You learned</dt>
+            <dt className="text-[0.75rem] text-muted-foreground">You learned</dt>
             <dd className="text-2xl font-semibold tabular-nums text-learn">{swap.sessions_received}</dd>
           </div>
         </dl>
-        <p className="text-right text-[12px] text-muted-foreground">{hint}</p>
+        <p className="text-right text-[0.75rem] text-muted-foreground">{hint}</p>
       </div>
       <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-raised" aria-hidden>
         {total > 0 && (
@@ -85,7 +85,7 @@ export default function SwapDetail() {
 
   return (
     <Page width="narrow">
-      <Link to="/swaps" className="-ml-1 mb-4 inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground">
+      <Link to="/swaps" className="-ml-1 mb-4 inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-[0.8125rem] text-muted-foreground transition-colors hover:text-foreground">
         <ArrowLeft className="size-3.5" /> Swaps
       </Link>
 
@@ -97,7 +97,7 @@ export default function SwapDetail() {
               <h1 className="truncate text-xl">{displayName(s.other.full_name)}</h1>
               {s.status === "ended" ? <Badge>Ended</Badge> : <Badge tone="success">Active</Badge>}
             </span>
-            <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
+            <span className="mt-0.5 block truncate text-[0.8125rem] text-muted-foreground">
               {s.cadence ? `${s.cadence} · ` : ""}since {formatDay(s.responded_at ?? s.created_at)}
             </span>
           </span>
@@ -137,7 +137,7 @@ export default function SwapDetail() {
         <Section title="Agreement">
           <Card className="p-4">
             <SwapStrip teach={s.i_teach.name} learn={s.i_learn.name} teachLabel="You teach" learnLabel="You learn" />
-            {s.message && <p className="mt-3 border-l-2 border-border pl-3 text-[13px] text-muted-foreground">{s.message}</p>}
+            {s.message && <p className="mt-3 border-l-2 border-border pl-3 text-[0.8125rem] text-muted-foreground">{s.message}</p>}
           </Card>
         </Section>
         <Section title="Progress">

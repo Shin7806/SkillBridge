@@ -56,12 +56,12 @@ export function AvatarUploader({ size = "xl", className }: { size?: "lg" | "xl";
 export function GoalsField({ value, onChange }: { value: string[]; onChange: (next: string[]) => void }) {
   return (
     <fieldset>
-      <legend className="mb-1.5 text-[13px] font-medium">What are you here for?</legend>
+      <legend className="mb-1.5 text-[0.8125rem] font-medium">What are you here for?</legend>
       <div className="grid gap-1.5 sm:grid-cols-2">
         {LEARNING_GOALS.map((goal) => {
           const checked = value.includes(goal);
           return (
-            <label key={goal} className={cn("flex h-9 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-[13px] transition-colors duration-150", checked ? "border-primary/40 bg-primary/[0.06]" : "border-input hover:border-foreground/25")}>
+            <label key={goal} className={cn("flex h-9 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-[0.8125rem] transition-colors duration-150", checked ? "border-primary/40 bg-primary/[0.06]" : "border-input hover:border-foreground/25")}>
               <input type="checkbox" checked={checked} onChange={() => onChange(checked ? value.filter((g) => g !== goal) : [...value, goal])} className="size-3.5 accent-[var(--primary)]" />
               {goal}
             </label>
@@ -166,10 +166,10 @@ function EditProfileDialog({ profile, person, open, onOpenChange }: { profile: P
       <form id="edit-profile" onSubmit={submit} className="space-y-4">
         <Tabs value={tab} onValueChange={setTab} className="gap-4">
           <TabsList className="grid h-9 w-full grid-cols-2 rounded-lg bg-raised p-0.5">
-            <TabsTrigger value="details" className="h-8 rounded-md text-[13px] data-[state=active]:bg-background data-[state=active]:text-foreground">
+            <TabsTrigger value="details" className="h-8 rounded-md text-[0.8125rem] data-[state=active]:bg-background data-[state=active]:text-foreground">
               Details
             </TabsTrigger>
-            <TabsTrigger value="skills" className="h-8 rounded-md text-[13px] data-[state=active]:bg-background data-[state=active]:text-foreground">
+            <TabsTrigger value="skills" className="h-8 rounded-md text-[0.8125rem] data-[state=active]:bg-background data-[state=active]:text-foreground">
               Skills
             </TabsTrigger>
           </TabsList>
@@ -196,7 +196,7 @@ function EditProfileDialog({ profile, person, open, onOpenChange }: { profile: P
               <>
                 <SkillPicker tone="teach" label="Skills you can teach" value={teach} onChange={setTeach} skills={skills.data} exclude={learn.map((l) => l.skill_id)} />
                 <SkillPicker tone="learn" label="Skills you want to learn" value={learn} onChange={setLearn} skills={skills.data} exclude={teach.map((t) => t.skill_id)} />
-                <p className="text-[12px] text-muted-foreground">Matches update as soon as you save.</p>
+                <p className="text-[0.75rem] text-muted-foreground">Matches update as soon as you save.</p>
               </>
             )}
           </TabsContent>
@@ -219,7 +219,7 @@ export default function Me() {
   return (
     <Page width="narrow">
       {!profile.is_discoverable && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-raised px-3.5 py-2.5 text-[13px]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-raised px-3.5 py-2.5 text-[0.8125rem]">
           <span className="inline-flex items-center gap-2 text-muted-foreground">
             <EyeOff className="size-3.5" aria-hidden /> Hidden from Discover. Only swap partners can see your profile.
           </span>

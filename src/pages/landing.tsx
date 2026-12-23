@@ -25,9 +25,9 @@ function Reveal({ children, className, delay = 0, as = "div" }: { children: Reac
 function Heading({ eyebrow, title, children, center }: { eyebrow: string; title: ReactNode; children?: ReactNode; center?: boolean }) {
   return (
     <Reveal className={cn("max-w-2xl", center && "mx-auto text-center")}>
-      <p className="mb-3 text-[13px] font-medium text-primary">{eyebrow}</p>
+      <p className="mb-3 text-[0.8125rem] font-medium text-primary">{eyebrow}</p>
       <h2 className="text-3xl leading-[1.1] tracking-[-0.035em] sm:text-4xl">{title}</h2>
-      {children && <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{children}</p>}
+      {children && <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted-foreground">{children}</p>}
     </Reveal>
   );
 }
@@ -48,7 +48,7 @@ function LivePill() {
   return (
     <a
       href={user ? "/home" : "/signup"}
-      className="group inline-flex items-center gap-2.5 rounded-full border border-border bg-card/60 py-1 pl-2 pr-3 text-[13px] text-muted-foreground backdrop-blur transition-[border-color,color,background-color] duration-200 hover:border-learn/40 hover:bg-card hover:text-foreground"
+      className="group inline-flex items-center gap-2.5 rounded-full border border-border bg-card/60 py-1 pl-2 pr-3 text-[0.8125rem] text-muted-foreground backdrop-blur transition-[border-color,color,background-color] duration-200 hover:border-learn/40 hover:bg-card hover:text-foreground"
     >
       <span className="flex -space-x-1.5" aria-hidden>
         {["bg-primary", "bg-learn", "bg-foreground/70"].map((c, i) => (
@@ -71,7 +71,7 @@ function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <div
-        className="pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[560px] opacity-50 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_20%,black,transparent)]"
+        className="pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[35rem] opacity-50 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_20%,black,transparent)]"
         aria-hidden
       />
       <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-72 w-[min(56rem,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_14%,transparent),transparent),radial-gradient(closest-side_at_70%_60%,color-mix(in_oklab,var(--learn)_10%,transparent),transparent)] blur-2xl" aria-hidden />
@@ -83,16 +83,16 @@ function Hero() {
           Teach what you know.
           <span className="mt-1 block font-serif text-[1.1em] font-normal italic tracking-[-0.01em] text-primary">Learn what you don't.</span>
         </m.h1>
-        <m.p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted-foreground" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.12 }}>
+        <m.p className="mx-auto mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-muted-foreground" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.12 }}>
           SkillBridge finds people who teach the skill you want and want a skill you have. You swap lessons. Nobody pays.
         </m.p>
         <m.div className="mt-8 flex flex-wrap items-center justify-center gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.18 }}>
           <PrimaryCta />
-          <a href="#how" className="inline-flex h-11 items-center rounded-lg px-4 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <a href="#how" className="inline-flex h-11 items-center rounded-lg px-4 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:text-foreground">
             How it works
           </a>
         </m.div>
-        <m.p className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-muted-foreground" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.3 }}>
+        <m.p className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[0.8125rem] text-muted-foreground" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.3 }}>
           {["Free forever", "No credits", "Two-way matching"].map((t) => (
             <span key={t} className="inline-flex items-center gap-1.5">
               <Check className="size-3.5 text-learn" aria-hidden /> {t}
@@ -179,13 +179,13 @@ function HowItWorks() {
                     className={cn("group relative w-full rounded-xl px-4 py-3.5 text-left transition-colors duration-200", on ? "bg-card ring-1 ring-border" : "hover:bg-card/60")}
                   >
                     <span className="flex items-center gap-3">
-                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[12px] font-semibold tabular-nums transition-colors duration-200", on ? "bg-primary text-primary-foreground" : "bg-raised text-muted-foreground ring-1 ring-border group-hover:text-foreground")}>{i + 1}</span>
-                      <span className={cn("text-[15px] font-medium transition-colors", on ? "text-foreground" : "text-muted-foreground group-hover:text-foreground")}>{c.title}</span>
+                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[0.75rem] font-semibold tabular-nums transition-colors duration-200", on ? "bg-primary text-primary-foreground" : "bg-raised text-muted-foreground ring-1 ring-border group-hover:text-foreground")}>{i + 1}</span>
+                      <span className={cn("text-[0.9375rem] font-medium transition-colors", on ? "text-foreground" : "text-muted-foreground group-hover:text-foreground")}>{c.title}</span>
                     </span>
                     <AnimatePresence initial={false}>
                       {on && (
                         <m.span className="block overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease }}>
-                          <span className="block pl-9 pt-1.5 text-[14px] leading-relaxed text-muted-foreground">{c.text}</span>
+                          <span className="block pl-9 pt-1.5 text-[0.875rem] leading-relaxed text-muted-foreground">{c.text}</span>
                         </m.span>
                       )}
                     </AnimatePresence>
@@ -240,9 +240,9 @@ function Safety() {
         <ul onPointerMove={trackSpotlight} className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {SAFETY.map(({ icon: Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={(i % 3) * 0.05} className="spotlight group relative bg-background p-5 transition-colors duration-200 hover:bg-card">
-              <Icon className="size-[18px] text-learn transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden />
-              <h3 className="mt-3 text-[15px]">{title}</h3>
-              <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{text}</p>
+              <Icon className="size-[1.125rem] text-learn transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden />
+              <h3 className="mt-3 text-[0.9375rem]">{title}</h3>
+              <p className="mt-1 text-[0.875rem] leading-relaxed text-muted-foreground">{text}</p>
             </Reveal>
           ))}
         </ul>
@@ -268,7 +268,7 @@ function Faq() {
         <div>
           <Heading eyebrow="FAQ" title="Questions people ask" />
           <Reveal className="mt-4">
-            <p className="text-[15px] text-muted-foreground">
+            <p className="text-[0.9375rem] text-muted-foreground">
               More in the{" "}
               <a href="/help" className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">
                 help centre
@@ -283,14 +283,14 @@ function Faq() {
               <Accordion.Item key={q} value={q}>
                 <Accordion.Header asChild>
                   <h3>
-                    <Accordion.Trigger className="group flex min-h-14 w-full items-center justify-between gap-6 py-3 text-left text-[15px] font-medium tracking-normal transition-colors hover:text-foreground/80">
+                    <Accordion.Trigger className="group flex min-h-14 w-full items-center justify-between gap-6 py-3 text-left text-[0.9375rem] font-medium tracking-normal transition-colors hover:text-foreground/80">
                       {q}
                       <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-180" aria-hidden />
                     </Accordion.Trigger>
                   </h3>
                 </Accordion.Header>
                 <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
-                  <p className="max-w-prose pb-4 pr-10 text-[14px] leading-relaxed text-muted-foreground">{a}</p>
+                  <p className="max-w-prose pb-4 pr-10 text-[0.875rem] leading-relaxed text-muted-foreground">{a}</p>
                 </Accordion.Content>
               </Accordion.Item>
             ))}
@@ -317,7 +317,7 @@ function SwapTicker() {
     return () => clearInterval(id);
   }, []);
   const [teach, learn] = PAIRS[i];
-  const chip = "inline-flex h-9 min-w-[7.5rem] items-center justify-center rounded-lg px-3 text-[14px] font-medium ring-1 ring-inset";
+  const chip = "inline-flex h-9 min-w-[7.5rem] items-center justify-center rounded-lg px-3 text-[0.875rem] font-medium ring-1 ring-inset";
   return (
     <div className="flex items-center justify-center gap-3" aria-hidden>
       <AnimatePresence mode="popLayout" initial={false}>
@@ -349,10 +349,10 @@ function FinalCta() {
               <h2 className="mx-auto mt-8 max-w-xl text-3xl leading-tight tracking-[-0.035em] sm:text-5xl">
                 Your first swap is <span className="font-serif font-normal italic text-primary">one good match</span> away.
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-[16px] text-muted-foreground">Add one skill you know and one you want. We'll find the people who fit.</p>
+              <p className="mx-auto mt-4 max-w-md text-[1rem] text-muted-foreground">Add one skill you know and one you want. We'll find the people who fit.</p>
               <div className="mt-8 flex flex-col items-center gap-3">
                 <PrimaryCta label="Create your free account" />
-                <span className="text-[13px] text-muted-foreground">Free forever · No card · No ads</span>
+                <span className="text-[0.8125rem] text-muted-foreground">Free forever · No card · No ads</span>
               </div>
             </div>
           </div>

@@ -96,6 +96,25 @@
       overscroll-behavior: none;
     }
   }
+  /* Desktop runs 10% larger. Sizes are in rem, so this one value scales the whole interface. */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 110%;
+    }
+  }
+  /* The landing demos are drawn on a fixed 560x400 canvas that is scaled to fit its frame,
+     so inside it every size token goes back to its 16px-based value. */
+  .demo-canvas {
+    --spacing: 4px;
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-2xl: 24px;
+    --radius: 10px;
+    font-size: 16px;
+  }
   html::-webkit-scrollbar {
     display: none;
   }

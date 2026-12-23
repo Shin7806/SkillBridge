@@ -65,7 +65,7 @@ export function PublicHeader() {
               href={href(s.id)}
               aria-current={active === s.id ? "location" : undefined}
               className={cn(
-                "relative rounded-md px-3 py-1.5 text-[13px] transition-colors duration-200",
+                "relative rounded-md px-3 py-1.5 text-[0.8125rem] transition-colors duration-200",
                 active === s.id ? "bg-foreground/[0.08] text-foreground" : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -183,7 +183,7 @@ export function PublicFooter() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h2 className="text-[13px] font-medium tracking-normal text-foreground">{col.title}</h2>
+              <h2 className="text-[0.8125rem] font-medium tracking-normal text-foreground">{col.title}</h2>
               <ul className="mt-3 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>

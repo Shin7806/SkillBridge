@@ -11,7 +11,7 @@ const LEVEL_LABEL = { beginner: "Beginner", intermediate: "Intermediate", advanc
 function SkillList({ title, skills, tone, empty }: { title: string; skills: SkillRef[]; tone: "teach" | "learn"; empty: string }) {
   return (
     <div>
-      <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-medium tracking-normal text-muted-foreground">
+      <h3 className="mb-2 flex items-center gap-1.5 text-[0.75rem] font-medium tracking-normal text-muted-foreground">
         <span className={tone === "teach" ? "size-1.5 rounded-full bg-primary" : "size-1.5 rounded-full bg-learn"} aria-hidden />
         {title}
       </h3>
@@ -19,7 +19,7 @@ function SkillList({ title, skills, tone, empty }: { title: string; skills: Skil
         <ul className="flex flex-wrap gap-1.5">
           {skills.map((s) => (
             <li key={s.id}>
-              <SkillChip tone={tone} className="text-[13px]">
+              <SkillChip tone={tone} className="text-[0.8125rem]">
                 {s.name}
                 {s.level && <span className="font-normal opacity-60">· {LEVEL_LABEL[s.level]}</span>}
               </SkillChip>
@@ -27,7 +27,7 @@ function SkillList({ title, skills, tone, empty }: { title: string; skills: Skil
           ))}
         </ul>
       ) : (
-        <p className="text-[13px] text-muted-foreground">{empty}</p>
+        <p className="text-[0.8125rem] text-muted-foreground">{empty}</p>
       )}
     </div>
   );
@@ -57,15 +57,15 @@ export function ProfileView({ person, actions, avatar }: { person: Person; actio
           </div>
           <div className="mt-3 min-w-0">
             <h1 className="text-2xl">{name}</h1>
-            {person.headline && <p className="mt-0.5 text-[15px] text-muted-foreground">{person.headline}</p>}
+            {person.headline && <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">{person.headline}</p>}
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <PersonMeta location={person.location} organization={person.organization} />
-              <span className="text-[13px] text-muted-foreground">Joined {since}</span>
+              <span className="text-[0.8125rem] text-muted-foreground">Joined {since}</span>
             </div>
             {socials.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {socials.map(({ href, label, icon: Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-[13px] text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground">
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-[0.8125rem] text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground">
                     <Icon className="size-3.5" aria-hidden /> {label}
                   </a>
                 ))}
@@ -76,7 +76,7 @@ export function ProfileView({ person, actions, avatar }: { person: Person; actio
             {stats.map((s) => (
               <div key={s.label} className="px-3 py-2.5 text-center">
                 <dd className="text-lg font-semibold tabular-nums text-foreground">{s.value}</dd>
-                <dt className="text-[12px] text-muted-foreground">{s.label}</dt>
+                <dt className="text-[0.75rem] text-muted-foreground">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -88,7 +88,7 @@ export function ProfileView({ person, actions, avatar }: { person: Person; actio
           <Card className="space-y-3 p-4">
             {person.bio && <p className="max-w-prose whitespace-pre-line text-sm leading-relaxed text-foreground/85">{person.bio}</p>}
             {person.learning_goals.length > 0 && (
-              <p className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
+              <p className="flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
                 Here to
                 {person.learning_goals.map((g) => (
                   <SkillChip key={g}>{g}</SkillChip>
@@ -116,7 +116,7 @@ export function ProfileView({ person, actions, avatar }: { person: Person; actio
             {person.vouches.map((v) => (
               <div key={v.id} className="flex gap-3 p-4">
                 <Avatar name={v.from_name} src={v.from_avatar} size="sm" />
-                <div className="min-w-0 text-[13px]">
+                <div className="min-w-0 text-[0.8125rem]">
                   <p>
                     <Link to={`/people/${v.from_id}`} className="font-medium hover:underline">
                       {displayName(v.from_name)}
@@ -130,7 +130,7 @@ export function ProfileView({ person, actions, avatar }: { person: Person; actio
             ))}
           </Card>
         ) : (
-          <p className="text-[13px] text-muted-foreground">No vouches yet. Learners can vouch after a completed session.</p>
+          <p className="text-[0.8125rem] text-muted-foreground">No vouches yet. Learners can vouch after a completed session.</p>
         )}
       </Section>
     </div>

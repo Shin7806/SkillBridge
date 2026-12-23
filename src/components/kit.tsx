@@ -18,9 +18,9 @@ const VARIANTS: Record<Variant, string> = {
   danger: "bg-destructive/12 text-destructive hover:bg-destructive/20",
 };
 const SIZES: Record<Size, string> = {
-  sm: "h-8 gap-1.5 rounded-md px-2.5 text-[13px] [&_svg]:size-3.5",
+  sm: "h-8 gap-1.5 rounded-md px-2.5 text-[0.8125rem] [&_svg]:size-3.5",
   md: "h-9 gap-2 rounded-lg px-3.5 text-sm",
-  lg: "h-11 gap-2 rounded-lg px-5 text-[15px]",
+  lg: "h-11 gap-2 rounded-lg px-5 text-[0.9375rem]",
   icon: "size-9 rounded-lg",
   "icon-sm": "size-8 rounded-md [&_svg]:size-4",
 };
@@ -71,19 +71,19 @@ function FieldWrap({ id, label, hint, error, optional, children, counter }: Fiel
   return (
     <div className={cn(label || counter ? "space-y-1.5" : "contents")}>
       {(label || counter) && <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[13px] font-medium text-foreground">
+        <label htmlFor={id} className="text-[0.8125rem] font-medium text-foreground">
           {label}
           {optional && <span className="ml-1.5 font-normal text-muted-foreground">optional</span>}
         </label>
-        {counter && <span className="text-[11px] tabular-nums text-muted-foreground">{counter}</span>}
+        {counter && <span className="text-[0.6875rem] tabular-nums text-muted-foreground">{counter}</span>}
       </div>}
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-[13px] text-destructive">
+        <p id={`${id}-error`} role="alert" className="text-[0.8125rem] text-destructive">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-[13px] text-muted-foreground">
+        <p id={`${id}-hint`} className="text-[0.8125rem] text-muted-foreground">
           {hint}
         </p>
       ) : null}
@@ -179,7 +179,7 @@ export function SelectField({ label, hint, error, optional, className, id: idPro
                   key={o.value || EMPTY}
                   value={toKey(o.value)}
                   disabled={o.disabled}
-                  className="relative flex h-9 cursor-default select-none items-center rounded-md pl-2.5 pr-8 text-[14px] outline-none transition-colors data-[disabled]:pointer-events-none data-[highlighted]:bg-foreground/[0.07] data-[state=checked]:font-medium data-[disabled]:opacity-40 sm:h-8 sm:text-[13px]"
+                  className="relative flex h-9 cursor-default select-none items-center rounded-md pl-2.5 pr-8 text-[0.875rem] outline-none transition-colors data-[disabled]:pointer-events-none data-[highlighted]:bg-foreground/[0.07] data-[state=checked]:font-medium data-[disabled]:opacity-40 sm:h-8 sm:text-[0.8125rem]"
                 >
                   <SelectPrimitive.ItemText>{o.label}</SelectPrimitive.ItemText>
                   <SelectPrimitive.ItemIndicator className="absolute right-2.5 inline-flex">
@@ -198,14 +198,14 @@ export function SelectField({ label, hint, error, optional, className, id: idPro
 export function FormError({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (
-    <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-[13px] text-destructive animate-in fade-in-0 duration-200">
+    <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-[0.8125rem] text-destructive animate-in fade-in-0 duration-200">
       {children}
     </div>
   );
 }
 
 // ── Avatar ───────────────────────────────────────────────────────────────────
-const AVATAR_SIZES = { xs: "size-6 text-[9px]", sm: "size-8 text-[11px]", md: "size-10 text-[13px]", lg: "size-14 text-base", xl: "size-20 text-xl" };
+const AVATAR_SIZES = { xs: "size-6 text-[0.5625rem]", sm: "size-8 text-[0.6875rem]", md: "size-10 text-[0.8125rem]", lg: "size-14 text-base", xl: "size-20 text-xl" };
 
 export function Avatar({ name, src, size = "md", className }: { name?: string | null; src?: string | null; size?: keyof typeof AVATAR_SIZES; className?: string }) {
   const url = avatarSrc(src);
@@ -231,14 +231,14 @@ export function SkillChip({ children, tone = "neutral", strong, className }: { c
 // ── Swap indicator: a quiet "teach ⇄ learn" pair. Gold = teach, teal = learn. ──
 export function SwapStrip({ teach, learn, teachLabel = "Teach", learnLabel = "Learn", className }: { teach: string; learn: string; teachLabel?: string; learnLabel?: string; className?: string }) {
   return (
-    <div className={cn("flex min-w-0 flex-wrap items-center gap-1.5 text-[13px]", className)}>
+    <div className={cn("flex min-w-0 flex-wrap items-center gap-1.5 text-[0.8125rem]", className)}>
       <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md bg-primary/[0.09] px-2 py-1 ring-1 ring-inset ring-primary/15">
-        <span className="text-[11px] text-primary/70">{teachLabel}</span>
+        <span className="text-[0.6875rem] text-primary/70">{teachLabel}</span>
         <span className="truncate font-medium text-primary">{teach}</span>
       </span>
       <ArrowLeftRight className="size-3.5 shrink-0 text-muted-foreground/70" aria-label="in exchange for" />
       <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md bg-learn/[0.09] px-2 py-1 ring-1 ring-inset ring-learn/15">
-        <span className="text-[11px] text-learn/70">{learnLabel}</span>
+        <span className="text-[0.6875rem] text-learn/70">{learnLabel}</span>
         <span className="truncate font-medium text-learn">{learn}</span>
       </span>
     </div>
@@ -272,7 +272,7 @@ export function Section({ title, count, action, children, className }: { title: 
   return (
     <section className={className}>
       <div className="mb-2.5 flex items-center justify-between gap-3">
-        <h2 className="text-[13px] font-medium tracking-normal text-muted-foreground">
+        <h2 className="text-[0.8125rem] font-medium tracking-normal text-muted-foreground">
           {title}
           {count !== undefined && <span className="ml-1.5 tabular-nums text-muted-foreground/60">{count}</span>}
         </h2>
@@ -287,10 +287,10 @@ export function EmptyState({ icon: Icon, title, children, action }: { icon: Luci
   return (
     <div className="flex flex-col items-center rounded-xl border border-dashed border-border px-6 py-10 text-center">
       <span className="mb-3 grid size-10 place-items-center rounded-lg bg-raised text-muted-foreground ring-1 ring-border">
-        <Icon className="size-[18px]" aria-hidden />
+        <Icon className="size-[1.125rem]" aria-hidden />
       </span>
-      <h2 className="text-[15px]">{title}</h2>
-      {children && <p className="mt-1 max-w-sm text-[13px] text-muted-foreground">{children}</p>}
+      <h2 className="text-[0.9375rem]">{title}</h2>
+      {children && <p className="mt-1 max-w-sm text-[0.8125rem] text-muted-foreground">{children}</p>}
       {action && <div className="mt-4 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>
   );
@@ -298,7 +298,7 @@ export function EmptyState({ icon: Icon, title, children, action }: { icon: Luci
 
 export function Spinner({ label = "Loading" }: { label?: string }) {
   return (
-    <div role="status" className="flex min-h-32 items-center justify-center gap-2 text-[13px] text-muted-foreground">
+    <div role="status" className="flex min-h-32 items-center justify-center gap-2 text-[0.8125rem] text-muted-foreground">
       <Loader2 className="size-4 animate-spin" aria-hidden />
       {label}…
     </div>
@@ -309,7 +309,7 @@ export function LoadError({ error, retry }: { error: unknown; retry?: () => void
   return (
     <div role="alert" className="flex flex-col items-center gap-2.5 rounded-xl border border-destructive/25 bg-destructive/5 px-6 py-8 text-center">
       <p className="text-sm text-foreground">We couldn't load this.</p>
-      <p className="max-w-sm text-[13px] text-muted-foreground">{(error as Error | null)?.message || "Check your connection and try again."}</p>
+      <p className="max-w-sm text-[0.8125rem] text-muted-foreground">{(error as Error | null)?.message || "Check your connection and try again."}</p>
       {retry && (
         <Button variant="secondary" size="sm" onClick={retry}>
           Try again
@@ -337,14 +337,14 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
     success: "bg-success/12 text-success",
     danger: "bg-destructive/12 text-destructive",
   };
-  return <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-medium", tones[tone])}>{children}</span>;
+  return <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[0.6875rem] font-medium", tones[tone])}>{children}</span>;
 }
 
 /** Small unread/pending counter. */
 export function CountDot({ count, className }: { count?: number; className?: string }) {
   if (!count) return null;
   return (
-    <span className={cn("grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold tabular-nums text-primary-foreground animate-in zoom-in-50 duration-200", className)}>
+    <span className={cn("grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-primary px-1 text-[0.625rem] font-semibold tabular-nums text-primary-foreground animate-in zoom-in-50 duration-200", className)}>
       {count > 9 ? "9+" : count}
       <span className="sr-only"> waiting for you</span>
     </span>
@@ -355,7 +355,7 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <img src="/logo.png" alt="" className="h-6 w-auto object-contain" />
-      {!compact && <span className="text-[15px] font-semibold tracking-tight">SkillBridge</span>}
+      {!compact && <span className="text-[0.9375rem] font-semibold tracking-tight">SkillBridge</span>}
     </span>
   );
 }

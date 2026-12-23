@@ -58,8 +58,8 @@ export function SkillPicker({ tone, label, hint, value, onChange, skills, exclud
 
   return (
     <fieldset className="space-y-2">
-      <legend className="text-[13px] font-medium">{label}</legend>
-      {hint && <p className="text-[13px] text-muted-foreground">{hint}</p>}
+      <legend className="text-[0.8125rem] font-medium">{label}</legend>
+      {hint && <p className="text-[0.8125rem] text-muted-foreground">{hint}</p>}
 
       {value.length > 0 && (
         <ul className="space-y-1.5">
@@ -67,12 +67,12 @@ export function SkillPicker({ tone, label, hint, value, onChange, skills, exclud
             const name = byId.get(choice.skill_id)?.name ?? "Skill";
             return (
               <li key={choice.skill_id} className={cn("flex items-center gap-2 rounded-lg py-1 pl-3 pr-1 ring-1 ring-inset", isTeach ? "bg-primary/[0.07] ring-primary/20" : "bg-learn/[0.07] ring-learn/20")}>
-                <span className={cn("min-w-0 flex-1 truncate text-[13px] font-medium", isTeach ? "text-primary" : "text-learn")}>{name}</span>
+                <span className={cn("min-w-0 flex-1 truncate text-[0.8125rem] font-medium", isTeach ? "text-primary" : "text-learn")}>{name}</span>
                 <SelectField
                   aria-label={`${isTeach ? "Your level in" : "Your current level in"} ${name}`}
                   value={choice.level ?? ""}
                   onChange={(e) => onChange(value.map((v) => (v.skill_id === choice.skill_id ? { ...v, level: (e.target.value || null) as Level | null } : v)))}
-                  className="h-8 w-28 px-2 text-[13px] sm:h-8"
+                  className="h-8 w-28 px-2 text-[0.8125rem] sm:h-8"
                 >
                   <option value="">Level</option>
                   {LEVELS.map((l) => (

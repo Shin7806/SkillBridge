@@ -79,7 +79,7 @@ export function PersonCardView({ person }: { person: PersonCard }) {
               {name}
             </Link>
           </h3>
-          <p className="truncate text-[12px] text-muted-foreground">{tagline(person)}</p>
+          <p className="truncate text-[0.75rem] text-muted-foreground">{tagline(person)}</p>
         </div>
         {kind && <Badge tone={kind.tone}>{kind.label}</Badge>}
       </div>
@@ -87,7 +87,7 @@ export function PersonCardView({ person }: { person: PersonCard }) {
       {twoWay ? (
         <SwapStrip teach={names(person.they_want)} learn={names(person.they_teach)} />
       ) : person.they_teach.length > 0 ? (
-        <p className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
+        <p className="flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
           Teaches
           {person.they_teach.map((s) => (
             <SkillChip key={s.id} tone="learn">
@@ -97,7 +97,7 @@ export function PersonCardView({ person }: { person: PersonCard }) {
           which you want to learn
         </p>
       ) : person.they_want.length > 0 ? (
-        <p className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
+        <p className="flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
           Wants to learn
           {person.they_want.map((s) => (
             <SkillChip key={s.id} tone="teach">
@@ -115,7 +115,7 @@ export function PersonCardView({ person }: { person: PersonCard }) {
         </div>
       )}
 
-      {person.bio && <p className="line-clamp-2 text-[13px] text-muted-foreground">{person.bio}</p>}
+      {person.bio && <p className="line-clamp-2 text-[0.8125rem] text-muted-foreground">{person.bio}</p>}
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         <ButtonLink to={`/people/${person.id}`} variant="ghost" size="sm" className="-ml-2">
@@ -132,7 +132,7 @@ export function PersonCardView({ person }: { person: PersonCard }) {
 export function PersonMeta({ location, organization }: { location: string | null; organization: string | null }) {
   if (!location && !organization) return null;
   return (
-    <p className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+    <p className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-muted-foreground">
       {location && (
         <span className="inline-flex items-center gap-1.5">
           <MapPin className="size-3.5" aria-hidden />
